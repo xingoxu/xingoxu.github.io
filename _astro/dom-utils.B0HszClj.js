@@ -1,0 +1,1 @@
+function e(e,t){let n={unregister:void 0};return window.swup?.hooks?n.unregister=window.swup.hooks.on(e,t):document.addEventListener(`swup:enable`,()=>{n.unregister=window.swup.hooks.on(e,t)},{once:!0}),n}export{e as t};
