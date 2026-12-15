@@ -17,7 +17,7 @@ import {
   getPostUrl,
 } from '@utils/url-utils';
 import { Icon } from 'astro-icon/components';
-import { licenseConfig } from 'src/config';
+import { licenseConfig } from '@/config';
 import { render } from 'astro:content';
 
 interface Props {
@@ -178,7 +178,7 @@ const jsonLd = JSON.stringify({
               size={32}
               class="text-[var(--primary)] translate-x-2 group-hover:translate-x-[0px] group-focus:animate-[previous-arrow_.5s_ease_both] group-active:animate-[previous-arrow_.5s_ease_both] transition"
             />
-            <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
+            <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
               {prevEntry.data.title}
             </div>
           </div>
@@ -193,7 +193,7 @@ const jsonLd = JSON.stringify({
           class="w-full font-bold overflow-hidden active:scale-95 group"
         >
           <div class="btn-card hover:bg-transparent rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center justify-end gap-4">
-            <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
+            <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
               {nextEntry.data.title}
             </div>
             <Icon

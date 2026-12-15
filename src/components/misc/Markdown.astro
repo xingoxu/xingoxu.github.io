@@ -26,20 +26,40 @@ const className = Astro.props.class;
     Fancybox.bind('.custom-md img', {
       groupAll: true,
       wheel: 'slide',
-      Slideshow: false,
-      Thumbs: false,
-      caption: (_fancybox, slide) =>
-        slide.triggerEl?.getAttribute('alt') ||
-        false,
-      Toolbar: {
-        display: {
-          left: ['infobar'],
-          middle: [],
-          right: [
-            'iterateZoom',
-            'fullscreen',
-            'close',
-          ],
+      Carousel: {
+        formatCaption: (_carousel, slide) => {
+          const caption =
+            document.createElement('span');
+          caption.textContent =
+            slide.triggerEl?.getAttribute(
+              'alt',
+            ) || '';
+          return caption;
+        },
+        Autoplay: false,
+        Thumbs: false,
+        Toolbar: {
+          // Preserve the toolbar icons used before Fancybox 6.
+          items: {
+            toggle1to1: {
+              tpl: '<button title="{{TOGGLE_FULL}}" class="f-button" data-panzoom-action="iterateZoom"><svg viewBox="0 0 24 24"><g><line x1="11" y1="8" x2="11" y2="14" /></g><circle cx="11" cy="11" r="7.5" /><path d="m21 21-4.35-4.35M8 11h6" /></svg></button>',
+            },
+            fullscreen: {
+              tpl: '<button title="{{TOGGLE_FULLSCREEN}}" class="f-button" data-fullscreen-action="toggle"><svg viewBox="0 0 24 24"><g><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2" /></g><g><path d="M15 19v-2a2 2 0 0 1 2-2h2M15 5v2a2 2 0 0 0 2 2h2M5 15h2a2 2 0 0 1 2 2v2M5 9h2a2 2 0 0 0 2-2V5" /></g></svg></button>',
+            },
+            close: {
+              tpl: '<button title="{{CLOSE}}" class="f-button" data-fancybox-close><svg viewBox="0 0 24 24"><path d="m19.5 4.5-15 15M4.5 4.5l15 15" /></svg></button>',
+            },
+          },
+          display: {
+            left: ['counter'],
+            middle: [],
+            right: [
+              'toggle1to1',
+              'fullscreen',
+              'close',
+            ],
+          },
         },
       },
     });
@@ -490,17 +510,83 @@ const className = Astro.props.class;
 </style>
 
 <style lang="css" is:global>
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
+  @reference '../../styles/tailwind.css';
 
-  @layer components {
-    .custom-md h1 {
-      @apply text-3xl;
-    }
+  /* Keep the existing image viewer appearance with Fancybox 6. */
+  .fancybox__container {
+    --fancybox-backdrop-bg: rgba(24, 24, 27, 0.98);
+    --f-carousel-slide-padding: 4px;
+    --f-carousel-gap: 10px;
+    --f-caption-padding: 14px 0 4px;
+    --f-toolbar-padding: 0px;
+    --f-toolbar-color: #dbdbdb;
+    --f-button-color: #dbdbdb;
+    --f-button-bg: rgba(24, 24, 27, 0.65);
+    --f-button-hover-bg: rgba(70, 70, 73, 0.65);
+    --f-button-active-bg: rgba(90, 90, 93, 0.65);
+    --f-button-svg-stroke-width: 1.5;
+    --f-button-svg-filter: drop-shadow(1px 1px 1px rgba(24, 24, 27, 0.15));
+    --f-button-transition: all 0.15s ease;
+    --f-button-svg-disabled-opacity: 0.65;
+    --f-arrow-pos: 1rem;
+    --f-arrow-bg: transparent;
+    --f-arrow-hover-bg: rgba(24, 24, 27, 0.3);
+    --f-arrow-active-bg: rgba(24, 24, 27, 0.5);
+    --f-arrow-color: #dbdbdb;
+    --f-arrow-svg-width: 26px;
+    --f-arrow-svg-height: 26px;
+  }
 
-    .custom-md a {
-      word-break: break-all;
+  .fancybox__container .f-caption {
+    line-height: 1.375;
+  }
+
+  .fancybox__container .f-carousel__toolbar {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  .fancybox__container .f-button.is-arrow {
+    --f-button-svg-filter: drop-shadow(1px 1px 1px rgba(24, 24, 27, 0.5));
+  }
+
+  .fancybox__container .f-button.is-arrow::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: -30px -20px;
+  }
+
+  .fancybox__container .f-counter {
+    padding: 0 5px;
+    gap: 0;
+    font-size: 17px;
+  }
+
+  .fancybox__container .f-counter span {
+    padding: 0 5px;
+  }
+
+  @media (max-width: 578px), (max-height: 578px) {
+    .fancybox__container .f-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      width: 100%;
+      padding: 12px;
+      background: rgba(24, 24, 27, 0.5);
+      text-align: center;
     }
+  }
+
+  .custom-md h1 {
+    @apply text-3xl;
+  }
+
+  .custom-md a {
+    word-break: break-all;
   }
 </style>

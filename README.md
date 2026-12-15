@@ -34,6 +34,8 @@ node scripts/verify-build.mjs /path/to/previous/dist
 
 The comparison checks every HTML route, page text, link order, image URL, heading anchor, and code block.
 
+Styling uses Tailwind CSS 4 and targets Safari 16.4+, Chrome 111+, and Firefox 128+.
+
 ## dev / preview
 
 ```bash

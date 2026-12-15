@@ -1,5 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-const defaultTheme = require('tailwindcss/defaultTheme');
 module.exports = {
   content: [
     './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue,mjs}',
@@ -16,7 +15,14 @@ module.exports = {
           // 'Hiragino Sans GB',
           // 'Microsoft YaHei',
           'sans-serif',
-          ...defaultTheme.fontFamily.sans,
+          // Keep the font fallback order used before Tailwind 4.
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+          '"Apple Color Emoji"',
+          '"Segoe UI Emoji"',
+          '"Segoe UI Symbol"',
+          '"Noto Color Emoji"',
         ],
       },
     },

@@ -74,7 +74,8 @@ const { remarkPluginFrontmatter } =
         before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
         before:absolute before:top-[35px] before:left-[18px] before:hidden md:before:block"
     >
-      {title}<Icon
+      {title}
+      <Icon
         class="inline text-[var(--primary)] md:hidden -translate-y-[0.15rem]"
         name="material-symbols:chevron-right-rounded"
         size={28}
@@ -99,9 +100,7 @@ const { remarkPluginFrontmatter } =
     />
 
     <!-- word count and read time  -->
-    <div
-      class="text-sm text-black/30 dark:text-white/30 flex gap-4 transition"
-    >
+    <div class="text-sm text-black/30 dark:text-white/30 flex gap-4 transition">
       <div>
         {remarkPluginFrontmatter.words}
         {' ' + i18n(I18nKey.wordsCount)}
@@ -114,36 +113,34 @@ const { remarkPluginFrontmatter } =
     </div>
   </div>
 
-  {
-    hasCover && (
-      <a
-        href={url}
-        aria-label={title}
-        class:list={[
-          'group',
-          'max-h-[20vh] md:max-h-none mx-4 mt-4 -mb-2 md:mb-0 md:mx-0 md:mt-0',
-          'md:w-[var(--coverWidth)] relative md:absolute md:top-3 md:bottom-3 md:right-3 rounded-xl overflow-hidden active:scale-95',
-        ]}
-      >
-        <div class="absolute pointer-events-none z-10 w-full h-full group-hover:bg-black/30 group-active:bg-black/50 transition" />
-        <div class="absolute pointer-events-none z-20 w-full h-full flex items-center justify-center ">
-          <Icon
-            name="material-symbols:chevron-right-rounded"
-            class="transition opacity-0 group-hover:opacity-100 text-white text-5xl"
-          />
-        </div>
-        <ImageWrapper
-          src={image}
-          basePath={path.join(
-            'content/posts/',
-            getDir(entry.id),
-          )}
-          alt="Cover Image of the Post"
-          class="w-full h-full"
+  {hasCover && (
+    <a
+      href={url}
+      aria-label={title}
+      class:list={[
+        'group',
+        'max-h-[20vh] md:max-h-none mx-4 mt-4 -mb-2 md:mb-0 md:mx-0 md:mt-0',
+        'md:w-[var(--coverWidth)] relative md:absolute md:top-3 md:bottom-3 md:right-3 rounded-xl overflow-hidden active:scale-95',
+      ]}
+    >
+      <div class="absolute pointer-events-none z-10 w-full h-full group-hover:bg-black/30 group-active:bg-black/50 transition" />
+      <div class="absolute pointer-events-none z-20 w-full h-full flex items-center justify-center">
+        <Icon
+          name="material-symbols:chevron-right-rounded"
+          class="transition opacity-0 group-hover:opacity-100 text-white text-5xl"
         />
-      </a>
-    )
-  }
+      </div>
+      <ImageWrapper
+        src={image}
+        basePath={path.join(
+          'content/posts/',
+          getDir(entry.id),
+        )}
+        alt="Cover Image of the Post"
+        class="w-full h-full"
+      />
+    </a>
+  )}
 
   <!-- {!hasCover &&
         <a href={url} aria-label={title} class="hidden md:flex btn-regular w-[3.25rem]
@@ -156,28 +153,23 @@ const { remarkPluginFrontmatter } =
         </a>
     } -->
 </div>
-<div
-  class="transition border-t-[1px] border-dashed mx-6 border-black/10 dark:border-white/[0.15] last:border-t-0"
->
-</div>
+<div class="transition border-t-[1px] border-dashed mx-6 border-black/10 dark:border-white/[0.15] last:border-t-0"></div>
 
-<style lang="stylus" define:vars={{coverWidth}}>
-</style>
+<style
+  lang="stylus"
+  define:vars={{ coverWidth }}
+></style>
 
 <style lang="css" is:global>
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
+  @reference '../styles/tailwind.css';
 
-  @layer components {
-    .description h1 {
-      @apply text-2xl;
-    }
-    .description h2 {
-      @apply text-xl;
-    }
-    .description h3 {
-      @apply text-lg;
-    }
+  .description h1 {
+    @apply text-2xl;
+  }
+  .description h2 {
+    @apply text-xl;
+  }
+  .description h3 {
+    @apply text-lg;
   }
 </style>

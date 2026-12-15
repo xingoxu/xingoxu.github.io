@@ -1,7 +1,7 @@
 import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
 import { unified } from '@astrojs/markdown-remark';
-import tailwindcss from 'tailwindcss';
+import tailwindcss from '@tailwindcss/vite';
 import swup from '@swup/astro';
 import Compress from 'astro-compress';
 import icon from 'astro-icon';
@@ -13,11 +13,13 @@ import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import remarkCodeTitles from 'remark-code-titles';
 import remarkDirective from 'remark-directive'; /* Handle directives */
-// import remarkDirectiveRehype from 'remark-directive-rehype'; /* Pass directives to rehype */
 import remarkMath from 'remark-math';
 import { AdmonitionComponent } from './src/plugins/rehype-component-admonition.mjs';
 import { GithubCardComponent } from './src/plugins/rehype-component-github-card.mjs';
-import { parseDirectiveNode } from './src/plugins/remark-directive-rehype.js';
+import {
+  parseDirectiveNode,
+  restoreLegacyDirectiveText,
+} from './src/plugins/remark-directive-rehype.js';
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs';
 
 const oklchToHex = str => {
@@ -84,8 +86,9 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [
         remarkMath,
-        remarkReadingTime,
         remarkDirective,
+        restoreLegacyDirectiveText,
+        remarkReadingTime,
         parseDirectiveNode,
         remarkCodeTitles,
       ],
@@ -158,6 +161,7 @@ export default defineConfig({
     },
   },
   vite: {
+    plugins: [tailwindcss()],
     build: {
       rolldownOptions: {
         output: {
@@ -185,9 +189,6 @@ export default defineConfig({
       },
     },
     css: {
-      postcss: {
-        plugins: [tailwindcss()],
-      },
       preprocessorOptions: {
         stylus: {
           define: {

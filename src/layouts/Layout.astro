@@ -231,14 +231,14 @@ const siteLang = (
   </body>
 </html>
 <style is:global>
+  @reference '../styles/tailwind.css';
   :root {
     --hue: var(--configHue);
     --page-width: 52rem;
   }
 </style>
 <style is:global>
-  @tailwind components;
-  @tailwind utilities;
+  @reference '../styles/tailwind.css';
 
   @layer components {
     /* TODO: temporarily make banner height same for all pages since I cannot make the transition feel good
@@ -460,7 +460,7 @@ const siteLang = (
     init,
     type WalineInstance,
   } from '@waline/client';
-  import '@waline/client/style';
+  import '@waline/client/waline.css';
   const langMap = {
     en: 'en',
     en_us: 'en',
