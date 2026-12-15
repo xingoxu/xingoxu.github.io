@@ -1,0 +1,1 @@
+import{G as e,O as t}from"./client.D2lQmwvb.js";t(),typeof window<`u`&&((globalThis.__svelte??={}).v??=new Set).add(`5`),e();
