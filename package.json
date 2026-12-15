@@ -21,7 +21,7 @@
     "@astrojs/markdown-remark": "7.3.4",
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.4",
-    "@astrojs/svelte": "9.1.1",
+    "@astrojs/svelte": "9.1.2",
     "@fancyapps/ui": "^5.0.36",
     "@fontsource-variable/jetbrains-mono": "^5.0.20",
     "@fontsource/roboto": "^5.0.12",
