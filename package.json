@@ -10,20 +10,24 @@
     "astro": "astro",
     "new-post": "node scripts/new-post.js",
     "format": "biome format --write ./src",
-    "lint": "biome check --apply ./src"
+    "lint": "biome check --apply ./src",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "verify:build": "node scripts/verify-build.mjs",
+    "verify": "npm run check && npm test && npm run build && npm run verify:build"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
-    "@astrojs/rss": "^4.0.15",
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/svelte": "^7.2.5",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/markdown-remark": "7.3.4",
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/svelte": "9.1.1",
     "@fancyapps/ui": "^5.0.36",
     "@fontsource-variable/jetbrains-mono": "^5.0.20",
     "@fontsource/roboto": "^5.0.12",
     "@swup/astro": "^1.4.0",
     "@waline/client": "3.16.2",
-    "astro": "^5.17.1",
+    "astro": "7.4.2",
     "astro-compress": "^2.2.15",
     "astro-icon": "^1.1.5",
     "colorjs.io": "^0.5.0",
@@ -44,7 +48,7 @@
     "remark-math": "^6.0.0",
     "sanitize-html": "^2.13.0",
     "sharp": "^0.33.3",
-    "svelte": "^5.23.0",
+    "svelte": "5.44.1",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.8.2",
     "unist-util-visit": "^5.0.0"
@@ -62,12 +66,13 @@
     "@types/markdown-it": "^14.0.0",
     "@types/mdast": "^4.0.3",
     "@types/sanitize-html": "^2.11.0",
+    "parse5": "7.3.0",
     "prettier": "3.5.3",
     "prettier-plugin-astro": "0.14.1",
     "stylus": "^0.63.0",
     "swup": "^4.6.1"
   },
   "volta": {
-    "node": "24.11.1"
+    "node": "24.19.0"
   }
 }

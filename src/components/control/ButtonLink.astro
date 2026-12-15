@@ -1,12 +1,12 @@
 ---
 interface Props {
-  badge?: string
-  url?: string
+  badge?: string | number
+  url?: string | null
   label?: string
 }
-const { badge, url, name } = Astro.props
+const { badge, url, label } = Astro.props
 ---
-<a href={url} aria-label={name}>
+<a href={url} aria-label={label}>
     <button
         class:list={`
             w-full

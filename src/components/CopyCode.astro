@@ -27,6 +27,9 @@ import { Icon } from 'astro-icon/components';
     }
 
     for (let codeBlock of codeBlocks) {
+      if (codeBlock.previousElementSibling?.matches('button.copy-code')) {
+        continue;
+      }
       const clonedWrapper = template.cloneNode(true) as HTMLElement;
 
       // remove id & "hidden" class

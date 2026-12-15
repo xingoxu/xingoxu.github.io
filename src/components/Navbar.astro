@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import type { ComponentProps } from 'svelte';
 import I18nKey from '@i18n/i18nKey';
 import {
   Languages,
@@ -34,9 +35,9 @@ const allBlogPosts = await getCollection(
 const pageLang =
   Astro.params.lang || siteConfig.lang;
 
-const menuForLanguageSettings: Parameters<
+const menuForLanguageSettings: ComponentProps<
   typeof LanguageSettings
->[0]['menus'] = [siteConfig.lang]
+>['menus'] = [siteConfig.lang]
   .concat(
     Languages.filter(lang =>
       allBlogPosts.find(entry =>
@@ -128,7 +129,6 @@ const links: NavBarLink[] =
         size={'1.25rem'}
         class="absolute pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"
       />
-      <!--<Icon slot="arrow-icon" name="material-symbols:chevron-right-rounded" size={"1.25rem"} class="transition my-auto text-[var(&#45;&#45;primary)]"></Icon>-->
       <Icon
         slot="arrow-icon"
         name="fa6-solid:chevron-right"

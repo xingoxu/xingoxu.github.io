@@ -1,7 +1,7 @@
 import {
   defineCollection,
-  z,
 } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const postSchema = z.object({

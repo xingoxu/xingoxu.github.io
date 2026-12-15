@@ -6,8 +6,16 @@ import { PAGE_SIZE } from '@constants/constants';
 import { Languages } from '@i18n/translation';
 import { getSortedPosts } from '@utils/content-utils';
 import { getPostSlugWithoutLang } from '@utils/url-utils';
-import type { GetStaticPaths } from 'astro';
+import type { GetStaticPaths, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
 import { format } from 'date-fns';
+
+interface Props {
+  entry?: CollectionEntry<'posts'>;
+  prevEntry?: CollectionEntry<'posts'>;
+  nextEntry?: CollectionEntry<'posts'>;
+  page?: Page<CollectionEntry<'posts'>>;
+}
 
 export const getStaticPaths = (async ({
   paginate,

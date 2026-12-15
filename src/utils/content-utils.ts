@@ -31,7 +31,13 @@ export async function getSortedPosts(
   const sorted = allBlogPosts.sort((a, b) => {
     const dateA = new Date(a.data.published);
     const dateB = new Date(b.data.published);
-    return dateA > dateB ? -1 : 1;
+    const byDate = dateB.getTime() - dateA.getTime();
+    if (byDate !== 0) return byDate;
+
+    // Keep translations beside their original, with the default language first.
+    const foreignA = getPostSlugWithoutLang(a).isForeignPost;
+    const foreignB = getPostSlugWithoutLang(b).isForeignPost;
+    return Number(foreignA) - Number(foreignB) || a.id.localeCompare(b.id, 'en');
   });
 
   // TODO: deprecate below

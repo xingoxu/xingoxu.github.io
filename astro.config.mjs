@@ -1,6 +1,7 @@
 import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
-import tailwind from '@astrojs/tailwind';
+import { unified } from '@astrojs/markdown-remark';
+import tailwindcss from 'tailwindcss';
 import swup from '@swup/astro';
 import Compress from 'astro-compress';
 import icon from 'astro-icon';
@@ -42,9 +43,10 @@ console.log('isProd', import.meta.env.PROD);
 export default defineConfig({
   site: 'https://blog.xingoxu.com/',
   base: '/',
+  // Preserve the HTML whitespace behavior used before Astro 7.
+  compressHTML: true,
   trailingSlash: 'always',
   integrations: [
-    tailwind(),
     swup({
       theme: false,
       animationClass: 'transition-',
@@ -59,7 +61,7 @@ export default defineConfig({
       globalInstance: true,
       // default true
       // if change to true / listen to swup event and removeEvents
-      reloadScripts: false
+      reloadScripts: false,
     }),
     icon({
       include: {
@@ -70,6 +72,8 @@ export default defineConfig({
       },
     }),
     Compress({
+      // Svelte needs its HTML comments and whitespace for hydration.
+      HTML: false,
       Image: false,
       CSS: false,
     }),
@@ -77,88 +81,93 @@ export default defineConfig({
     sitemap(),
   ],
   markdown: {
-    remarkPlugins: [
-      remarkMath,
-      remarkReadingTime,
-      remarkDirective,
-      parseDirectiveNode,
-      remarkCodeTitles,
-    ],
-    rehypePlugins: [
-      [
-        rehypeKatex,
-        {
-          strict: false,
-          throwOnError: false,
-        },
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkReadingTime,
+        remarkDirective,
+        parseDirectiveNode,
+        remarkCodeTitles,
       ],
-      rehypeSlug,
-      [
-        rehypeComponents,
-        {
-          components: {
-            github: GithubCardComponent,
-            note: (x, y) =>
-              AdmonitionComponent(x, y, 'note'),
-            tip: (x, y) =>
-              AdmonitionComponent(x, y, 'tip'),
-            important: (x, y) =>
-              AdmonitionComponent(
-                x,
-                y,
-                'important',
-              ),
-            caution: (x, y) =>
-              AdmonitionComponent(
-                x,
-                y,
-                'caution',
-              ),
-            warning: (x, y) =>
-              AdmonitionComponent(
-                x,
-                y,
-                'warning',
-              ),
+      rehypePlugins: [
+        [
+          rehypeKatex,
+          {
+            strict: false,
+            throwOnError: false,
           },
-        },
-      ],
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: 'append',
-          properties: {
-            className: ['anchor'],
-          },
-          content: {
-            type: 'element',
-            tagName: 'span',
-            properties: {
-              className: ['anchor-icon'],
-              'data-pagefind-ignore': true,
+        ],
+        rehypeSlug,
+        [
+          rehypeComponents,
+          {
+            components: {
+              github: GithubCardComponent,
+              note: (x, y) =>
+                AdmonitionComponent(x, y, 'note'),
+              tip: (x, y) =>
+                AdmonitionComponent(x, y, 'tip'),
+              important: (x, y) =>
+                AdmonitionComponent(
+                  x,
+                  y,
+                  'important',
+                ),
+              caution: (x, y) =>
+                AdmonitionComponent(
+                  x,
+                  y,
+                  'caution',
+                ),
+              warning: (x, y) =>
+                AdmonitionComponent(
+                  x,
+                  y,
+                  'warning',
+                ),
             },
-            children: [
-              {
-                type: 'text',
-                value: '#',
-              },
-            ],
           },
-        },
+        ],
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: 'append',
+            properties: {
+              className: ['anchor'],
+            },
+            content: {
+              type: 'element',
+              tagName: 'span',
+              properties: {
+                className: ['anchor-icon'],
+                'data-pagefind-ignore': true,
+              },
+              children: [
+                {
+                  type: 'text',
+                  value: '#',
+                },
+              ],
+            },
+          },
+        ],
       ],
-    ],
+    }),
     shikiConfig: {
       wrap: true,
     },
   },
   vite: {
-    esbuild: {
-      drop: import.meta.env.PROD
-        ? ['console', 'debugger']
-        : [],
-    },
     build: {
-      rollupOptions: {
+      rolldownOptions: {
+        output: {
+          minify: {
+            compress: {
+              dropConsole: true,
+              dropDebugger: true,
+            },
+          },
+        },
         onwarn(warning, warn) {
           // temporarily suppress this warning
           if (
@@ -176,6 +185,9 @@ export default defineConfig({
       },
     },
     css: {
+      postcss: {
+        plugins: [tailwindcss()],
+      },
       preprocessorOptions: {
         stylus: {
           define: {

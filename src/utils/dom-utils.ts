@@ -11,7 +11,7 @@ export function addSwupHook<T extends HookName>(
   const returnObj: {
     unregister: HookUnregister | undefined;
   } = { unregister: undefined };
-  if (window.swup.hooks) {
+  if (window.swup?.hooks) {
     returnObj.unregister = window.swup.hooks.on(
       event,
       handler,
@@ -23,6 +23,7 @@ export function addSwupHook<T extends HookName>(
         returnObj.unregister =
           window.swup.hooks.on(event, handler);
       },
+      { once: true },
     );
   }
   return returnObj;

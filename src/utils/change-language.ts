@@ -32,7 +32,7 @@ export function getNewProps<T>(
   replaceProps(propObject);
 }
 
-type BasicType = string | number | boolean;
+type BasicType = string | number | boolean | null;
 
 type AstroComponentPropValue =
   | BasicType
@@ -45,17 +45,18 @@ type AstroComponentPropValue =
     ]
   | [1, BasicType[]];
 
-function parseAstroProps<T>(jsonText: string): T {
+export function parseAstroProps<T>(jsonText: string): T {
   const propObject = JSON.parse(jsonText);
-  type Obj = { [key: string]: BasicType | Obj };
+  type Value = BasicType | { [key: string]: Value } | Value[];
+  type Obj = { [key: string]: Value };
   const travelProperty = (
     array: AstroComponentPropValue,
-  ): BasicType | Obj | (BasicType | Obj)[] => {
+  ): Value => {
     if (!Array.isArray(array)) {
       return array;
     }
     if (array[0] === 0) {
-      if (typeof array[1] !== 'object') {
+      if (array[1] === null || typeof array[1] !== 'object') {
         return array[1];
       }
       const result: Obj = {};

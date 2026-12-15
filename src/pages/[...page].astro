@@ -4,9 +4,16 @@ import IndexPage from '@components/IndexPage/index.astro';
 import PostPage from '@components/PostPage/index.astro';
 import { PAGE_SIZE } from '@constants/constants';
 import { getSortedPosts } from '@utils/content-utils';
-import type { GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
+import type { GetStaticPaths, Page } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { format } from 'date-fns';
+
+interface Props {
+  entry?: CollectionEntry<'posts' | 'spec'>;
+  prevEntry?: CollectionEntry<'posts'>;
+  nextEntry?: CollectionEntry<'posts'>;
+  page?: Page<CollectionEntry<'posts'>>;
+}
 
 export const getStaticPaths = (async ({
   paginate,
@@ -37,7 +44,7 @@ export const getStaticPaths = (async ({
         },
       }),
     ),
-    ...specPages.map(entry => ({
+    ...specPages.filter(entry => entry.id !== '404').map(entry => ({
       params: {
         page: entry.id,
       },

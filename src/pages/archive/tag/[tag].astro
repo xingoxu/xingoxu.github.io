@@ -13,7 +13,7 @@ export async function getStaticPaths() {
       acc.add(tag),
     );
     return acc;
-  }, new Set());
+  }, new Set<string>());
 
   const allTagsArray = Array.from(allTags);
 

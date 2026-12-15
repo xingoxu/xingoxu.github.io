@@ -21,7 +21,7 @@ import { licenseConfig } from 'src/config';
 import { render } from 'astro:content';
 
 interface Props {
-  entry: CollectionEntry<'posts'>;
+  entry: CollectionEntry<'posts' | 'spec'>;
   prevEntry?: CollectionEntry<'posts'>;
   nextEntry?: CollectionEntry<'posts'>;
 }

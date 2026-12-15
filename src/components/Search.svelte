@@ -1,6 +1,13 @@
 <script lang="ts">
 import { url } from '@utils/url-utils.ts'
 import { onMount } from 'svelte'
+
+interface $$Slots {
+  default: Record<string, never>
+  'search-icon': Record<string, never>
+  'search-switch': Record<string, never>
+  'arrow-icon': Record<string, never>
+}
 let keywordDesktop = ''
 let keywordMobile = ''
 let result = []

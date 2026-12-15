@@ -26,7 +26,7 @@ function joinUrl(...parts: string[]): string {
 }
 
 export function getPostSlugWithoutLang(
-  post: CollectionEntry<'posts'>,
+  post: Pick<CollectionEntry<'posts'>, 'id'>,
 ) {
   const [lang, ...slug] = post.id.split('/');
   const isForeignPost =

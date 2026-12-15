@@ -329,7 +329,10 @@ const siteLang = (
     document.addEventListener('click', event => {
       let panelDom =
         document.getElementById(panel);
-      let tDom = event.target;
+      const tDom = event.target;
+      if (!panelDom || !(tDom instanceof Node)) {
+        return;
+      }
       for (let ig of ignores) {
         let ie = document.getElementById(ig);
         if (ie == tDom || ie?.contains(tDom)) {
@@ -441,7 +444,7 @@ const siteLang = (
       );
     });
   };
-  if (window.swup.hooks) {
+  if (window.swup?.hooks) {
     setup();
   } else {
     document.addEventListener(
@@ -514,7 +517,7 @@ const siteLang = (
       initWalineComment();
     },
   );
-  if (window.swup.hooks) {
+  if (window.swup?.hooks) {
     window.swup.hooks.on(
       'page:view',
       initWalineComment,

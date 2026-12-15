@@ -25,8 +25,8 @@ jobs:
       with:
         # Version Spec of the version to use from package.json
           node-version-file: 'package.json'
-    - run: npm i
-    - run: npm run build
+    - run: npm ci
+    - run: npm run verify
 
     # Set the date time
     - name: Retrieve current Date Time in Tokyo TimeZone

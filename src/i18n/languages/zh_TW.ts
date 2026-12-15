@@ -36,4 +36,6 @@ export const zh_TW: Translation = {
   [Key.license]: '許可協議',
 
   [Key.language]: '繁体中文',
+  [Key.copyCode]: '複製程式碼',
+  [Key.codeCopied]: '已複製',
 };
